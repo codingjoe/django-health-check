@@ -1,0 +1,23 @@
+name: Compliance
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened, edited, ready_for_review]
+concurrency:
+  group: compliance-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+jobs:
+  compliance:
+    name: AI guard
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: read
+      pull-requests: write
+      issues: write
+    steps:
+      - uses: codingjoe/Galactica@main
+        with:
+          api-key: ${{ secrets.OLLAMA_API_KEY }}
+          base-url: https://ollama.com/v1
+          model: mimo-v2.6-flash:cloud
