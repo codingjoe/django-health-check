@@ -1,5 +1,7 @@
 """Pytest fixtures that run integration test dependencies in containers."""
 
+import re
+
 import pytest
 
 
@@ -29,13 +31,15 @@ def redis_sentinel():
     """Start a Redis master and a Sentinel, return their nodes and service name."""
     from testcontainers.community.redis import RedisContainer
     from testcontainers.core.container import DockerContainer
+    from testcontainers.core.wait_strategies import LogMessageWaitStrategy
 
     _require_docker()
     with RedisContainer("redis:7") as master:
         master_port = master.get_exposed_port(6379)
         conf = (
             "port 26379\n"
-            f"sentinel monitor mymaster 127.0.0.1 {master_port} 1\n"
+            "sentinel resolve-hostnames yes\n"
+            f"sentinel monitor mymaster host.docker.internal {master_port} 1\n"
             "sentinel down-after-milliseconds mymaster 5000\n"
             "sentinel failover-timeout mymaster 60000\n"
             "sentinel parallel-syncs mymaster 1\n"
@@ -51,6 +55,8 @@ def redis_sentinel():
                 "/tmp/sentinel.conf",  # noqa: S108 - path is inside the container
             )
             .with_exposed_ports(26379)
+            .with_kwargs(extra_hosts={"host.docker.internal": "host-gateway"})
+            .waiting_for(LogMessageWaitStrategy(re.compile(r"\+monitor master")))
         )
         with sentinel:
             nodes = [("localhost", sentinel.get_exposed_port(26379))]

@@ -362,7 +362,7 @@ class TestRedis:
         sentinel_nodes, service_name = redis_sentinel
 
         def factory():
-            sentinel = Sentinel(sentinel_nodes)
+            sentinel = Sentinel(sentinel_nodes, force_master_ip="localhost")
             return sentinel.master_for(service_name)
 
         check = RedisHealthCheck(client_factory=factory)
