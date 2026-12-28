@@ -16,7 +16,7 @@ jobs:
     timeout-minutes: 1
     if: ${{ github.actor != 'dependabot[bot]' }}
     steps:
-      - uses: codingjoe/word-weasel@v1
+      - uses: codingjoe/word-weasel@v1.2.0
         with:
           text: ${{ github.event.pull_request.title }}
   pr-body:
@@ -25,7 +25,7 @@ jobs:
     timeout-minutes: 1
     if: ${{ github.actor != 'dependabot[bot]' }}
     steps:
-      - uses: codingjoe/word-weasel@v1
+      - uses: codingjoe/word-weasel@v1.2.0
         with:
           text: ${{ github.event.pull_request.body }}
   docs:
@@ -39,6 +39,6 @@ jobs:
         id: docs
         run: |
           echo "docs=$(find . -type f \( -name '*.md' -o -name '*.rst' \) -not -path './.git/*' -exec cat {} + | tr '\n' ' ')" >> "$GITHUB_OUTPUT"
-      - uses: codingjoe/word-weasel@v1
+      - uses: codingjoe/word-weasel@v1.2.0
         with:
           text: ${{ steps.docs.outputs.docs }}
