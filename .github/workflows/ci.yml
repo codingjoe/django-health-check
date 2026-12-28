@@ -10,18 +10,18 @@ jobs:
   dist:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
-      - uses: astral-sh/setup-uv@v7
+      - uses: actions/checkout@v7.0.1
+      - uses: astral-sh/setup-uv@v7.6.0
       - run: uvx --from build pyproject-build --sdist --wheel
       - run: uvx twine check dist/*
-      - uses: actions/upload-artifact@v7
+      - uses: actions/upload-artifact@v7.0.2
         with:
           path: dist/*
   docs:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
-      - uses: astral-sh/setup-uv@v7
+      - uses: actions/checkout@v7.0.1
+      - uses: astral-sh/setup-uv@v7.6.0
       - run: uv run mkdocs build --strict
   pytest:
     name: pytest
@@ -37,12 +37,12 @@ jobs:
           - "6.0"
           - "6.1"
     steps:
-      - uses: actions/checkout@v7
-      - uses: astral-sh/setup-uv@v7
+      - uses: actions/checkout@v7.0.1
+      - uses: astral-sh/setup-uv@v7.6.0
         with:
           python-version: ${{ matrix.python-version }}
       - run: uv run --with=pytest-github-actions-annotate-failures --no-dev --group=test --with Django~=${{ matrix.django-version }}.0 pytest
-      - uses: codecov/codecov-action@v7
+      - uses: codecov/codecov-action@v7.2.0
         with:
           use_oidc: true
           flags: python-${{ matrix.python-version }}-django-${{ matrix.django-version }}
@@ -73,12 +73,12 @@ jobs:
             django-version: "6.1"
             extra: "threadmill"
     steps:
-      - uses: actions/checkout@v7
-      - uses: astral-sh/setup-uv@v7
+      - uses: actions/checkout@v7.0.1
+      - uses: astral-sh/setup-uv@v7.6.0
         with:
           python-version: ${{ matrix.python-version }}
       - run: uv run --with=pytest-github-actions-annotate-failures --no-dev --group=test --extra=${{ matrix.extra }} --with Django~=${{ matrix.django-version }}.0 pytest
-      - uses: codecov/codecov-action@v7
+      - uses: codecov/codecov-action@v7.2.0
         with:
           use_oidc: true
           flags: python-${{ matrix.python-version }}-django-${{ matrix.django-version }}-${{ matrix.extra }}

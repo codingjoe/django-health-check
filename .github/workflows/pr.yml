@@ -34,7 +34,7 @@ jobs:
     timeout-minutes: 1
     if: ${{ github.actor != 'dependabot[bot]' }}
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
       - name: Read docs to gh output
         id: docs
         run: |
