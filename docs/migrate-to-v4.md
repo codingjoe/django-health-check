@@ -3,7 +3,7 @@
 > [!IMPORTANT]
 > Version 3.21 started to deprecate the old settings, checks, and APIs.
 > Versions 3.21 and later still support the old and new configuration styles.
-> Thus the migration is easier.
+> Because both styles work, you can migrate one setting or check at a time.
 
 1. If you have `health_check.db` in your `INSTALLED_APPS`, revert the migration to remove the `TestModel` table:
 
