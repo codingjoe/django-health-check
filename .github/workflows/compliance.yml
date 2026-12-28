@@ -1,23 +1,44 @@
 name: Compliance
 on:
-  pull_request_target:
-    types: [opened, synchronize, reopened, edited, ready_for_review]
-concurrency:
-  group: compliance-${{ github.event.pull_request.number }}
-  cancel-in-progress: true
+  schedule:
+    - cron: "0 * * * *"
+  workflow_dispatch:
 jobs:
+  select:
+    name: Select pull requests
+    runs-on: ubuntu-latest
+    outputs:
+      pull-request-numbers: ${{ steps.select.outputs.pull-request-numbers }}
+    permissions:
+      issues: read
+      pull-requests: read
+    steps:
+      - name: Galactica Select
+        id: select
+        uses: codingjoe/Galactica/select@v1
   compliance:
     name: AI guard
+    needs: select
+    if: needs.select.outputs.pull-request-numbers != '[]'
+    concurrency:
+      group: ${{ github.workflow }}-${{ matrix.pull-request-number }}
+      cancel-in-progress: true
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        pull-request-number: ${{ fromJSON(needs.select.outputs.pull-request-numbers) }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
       contents: read
-      actions: read
       pull-requests: write
       issues: write
     steps:
-      - uses: codingjoe/Galactica@main
+      - name: Galactica
+        uses: codingjoe/Galactica@v1
         with:
+          pull-request-number: ${{ matrix.pull-request-number }}
           api-key: ${{ secrets.OLLAMA_API_KEY }}
           base-url: https://ollama.com/v1
           model: mimo-v2.6-flash:cloud
