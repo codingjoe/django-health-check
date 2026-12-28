@@ -35,9 +35,10 @@ jobs:
     if: ${{ github.actor != 'dependabot[bot]' }}
     steps:
       - uses: actions/checkout@v7
-      - name: REad docs to gh output
+      - name: Read docs to gh output
         id: docs
-        run: echo "docs=$(find . -type f -name '*.md' -exec cat {} + | tr '\n' ' ')" >> $GITHUB_OUTPUT
+        run: |
+          echo "docs=$(find . -type f \( -name '*.md' -o -name '*.rst' \) -not -path './.git/*' -exec cat {} + | tr '\n' ' ')" >> "$GITHUB_OUTPUT"
       - uses: codingjoe/word-weasel@v1
         with:
           text: ${{ steps.docs.outputs.docs }}
