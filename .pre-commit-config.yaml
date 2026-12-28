@@ -22,11 +22,11 @@ repos:
     hooks:
       - id: django-upgrade
   - repo: https://github.com/djlint/djLint
-    rev: v1.54.9
+    rev: v1.54.22
     hooks:
       - id: djlint-reformat-django
   - repo: https://github.com/thibaudcolas/pre-commit-stylelint
-    rev: v18.2.0
+    rev: v18.3.0
     hooks:
       - id: stylelint
         additional_dependencies:
