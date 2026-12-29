@@ -11,7 +11,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7.0.1
-      - uses: astral-sh/setup-uv@v7.6.0
+      - uses: astral-sh/setup-uv@v10.4.2
       - run: uvx --from build pyproject-build --sdist --wheel
       - run: uvx twine check dist/*
       - uses: actions/upload-artifact@v7.0.2
@@ -21,7 +21,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7.0.1
-      - uses: astral-sh/setup-uv@v7.6.0
+      - uses: astral-sh/setup-uv@v10.4.2
       - run: uv run mkdocs build --strict
   pytest:
     name: pytest
@@ -38,7 +38,7 @@ jobs:
           - "6.1"
     steps:
       - uses: actions/checkout@v7.0.1
-      - uses: astral-sh/setup-uv@v7.6.0
+      - uses: astral-sh/setup-uv@v10.4.2
         with:
           python-version: ${{ matrix.python-version }}
       - run: uv run --with=pytest-github-actions-annotate-failures --no-dev --group=test --with Django~=${{ matrix.django-version }}.0 pytest
@@ -74,7 +74,7 @@ jobs:
             extra: "threadmill"
     steps:
       - uses: actions/checkout@v7.0.1
-      - uses: astral-sh/setup-uv@v7.6.0
+      - uses: astral-sh/setup-uv@v10.4.2
         with:
           python-version: ${{ matrix.python-version }}
       - run: uv run --with=pytest-github-actions-annotate-failures --no-dev --group=test --extra=${{ matrix.extra }} --with Django~=${{ matrix.django-version }}.0 pytest
