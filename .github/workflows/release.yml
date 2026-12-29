@@ -11,7 +11,7 @@ jobs:
     if: github.event_name != 'release' || github.event.release.prerelease == false
     steps:
       - uses: actions/checkout@v7.0.1
-      - uses: astral-sh/setup-uv@v7.6.0
+      - uses: astral-sh/setup-uv@v10.4.2
       - run: uv run mkdocs build
       - uses: actions/upload-pages-artifact@v5.0.1
         with:
@@ -32,7 +32,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7.0.1
-      - uses: astral-sh/setup-uv@v7.6.0
+      - uses: astral-sh/setup-uv@v10.4.2
       - run: uvx --from build pyproject-build --sdist --wheel
       - uses: actions/upload-artifact@v7.0.2
         with:
