@@ -12,7 +12,7 @@ workflows:
         - 'codingjoe/galactica@v1.0.0'
     '.github/workflows/pr.yml':
         - 'actions/checkout@v7.0.1'
-        - 'codingjoe/word-weasel@v1.2.0'
+        - 'codingjoe/word-weasel@v1.3.0'
     '.github/workflows/release.yml':
         - 'actions/checkout@v7.0.1'
         - 'actions/deploy-pages@v5.0.1'
@@ -81,9 +81,9 @@ dependencies:
         commit: 'sha256-4f8a46b9f61ac4bc6e0e9ad4887e1e7ca9d7e331318b427aa5d2c0dfb38dd80c'
         owner_id: 1772890
         repo_id: 1496200981
-    'codingjoe/word-weasel@v1.2.0':
-        ref: 'v1.2.0'
-        commit: 'sha1-4bd597a09afdb40f8f1af5a6a8e1fa82205f0953'
+    'codingjoe/word-weasel@v1.3.0':
+        ref: 'v1.3.0'
+        commit: 'sha1-288f4c7957039c5aeae89b11450a27e910fb26e9'
         owner_id: 1772890
         repo_id: 1121203731
     'pypa/gh-action-pypi-publish@release/v1':
