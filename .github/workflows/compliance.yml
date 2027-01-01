@@ -15,7 +15,7 @@ jobs:
     steps:
       - name: Galactica Select
         id: select
-        uses: codingjoe/Galactica/select@v1.0.0
+        uses: codingjoe/Galactica/select@v1.0.2
   compliance:
     name: AI guard
     needs: select
@@ -36,7 +36,7 @@ jobs:
       issues: write
     steps:
       - name: Galactica
-        uses: codingjoe/Galactica@v1.0.0
+        uses: codingjoe/Galactica@v1.0.2
         with:
           pull-request-number: ${{ matrix.pull-request-number }}
           api-key: ${{ secrets.OLLAMA_API_KEY }}
