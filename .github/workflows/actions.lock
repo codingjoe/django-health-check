@@ -9,7 +9,7 @@ workflows:
         - 'astral-sh/setup-uv@v10.4.2'
         - 'codecov/codecov-action@v7.2.0'
     '.github/workflows/compliance.yml':
-        - 'codingjoe/galactica@v1.0.0'
+        - 'codingjoe/galactica@v1.0.2'
     '.github/workflows/pr.yml':
         - 'actions/checkout@v7.0.1'
         - 'codingjoe/word-weasel@v1.2.0'
@@ -76,9 +76,9 @@ dependencies:
         repo_id: 200299178
         uses:
             - 'actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd'
-    'codingjoe/galactica@v1.0.0':
-        ref: 'v1.0.0'
-        commit: 'sha256-4f8a46b9f61ac4bc6e0e9ad4887e1e7ca9d7e331318b427aa5d2c0dfb38dd80c'
+    'codingjoe/galactica@v1.0.2':
+        ref: 'v1.0.2'
+        commit: 'sha256-3c220c26a968f8f725e90f408ececf0e0bf41630ecacab72d612bf5ca3521b81'
         owner_id: 1772890
         repo_id: 1496200981
     'codingjoe/word-weasel@v1.2.0':
